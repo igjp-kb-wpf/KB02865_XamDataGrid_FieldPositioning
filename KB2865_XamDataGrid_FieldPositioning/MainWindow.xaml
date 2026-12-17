@@ -1,0 +1,106 @@
+﻿<Window x:Class="KB2865_XamDataGrid_FieldPositioning.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:igDP="http://infragistics.com/DataPresenter"
+        xmlns:local="clr-namespace:KB2865_XamDataGrid_FieldPositioning"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="800" Width="900">
+    <Window.DataContext>
+        <local:MainWindowViewModel/>
+    </Window.DataContext>
+    <StackPanel>
+        <StackPanel Margin="10">
+            <TextBlock Text="レイアウト①"/>
+            <igDP:XamDataGrid
+                HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                DataSource="{Binding SampleData}">
+                <igDP:XamDataGrid.FieldLayoutSettings>
+                    <igDP:FieldLayoutSettings AutoArrangeCells="Never" AutoGenerateFields="False"/>
+                </igDP:XamDataGrid.FieldLayoutSettings>
+                    <igDP:XamDataGrid.FieldLayouts>
+                        <igDP:FieldLayout>
+                            <igDP:Field
+                                Name="FieldA" Label="FieldA"
+                                Row="0" RowSpan="1" Column="0" ColumnSpan="1"/>
+                            <igDP:Field
+                                Name="FieldB" Label="FieldB"
+                                Row="0" RowSpan="1" Column="1" ColumnSpan="1"/>
+                            <igDP:FieldGroup
+                                Name="FieldGroup1" Label="FieldGroup1"
+                                Row="0" RowSpan="1" Column="2" ColumnSpan="1">
+                                <igDP:Field
+                                    Name="FieldC" Label="FieldC"
+                                    Row="0" RowSpan="1" Column="0" ColumnSpan="1" />
+                            </igDP:FieldGroup>
+                        </igDP:FieldLayout>
+                    </igDP:XamDataGrid.FieldLayouts>
+            </igDP:XamDataGrid>
+        </StackPanel>
+
+        <StackPanel Margin="10">
+            <TextBlock Text="レイアウト②"/>
+            <igDP:XamDataGrid
+                HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                DataSource="{Binding SampleData}">
+                <igDP:XamDataGrid.FieldLayoutSettings>
+                    <igDP:FieldLayoutSettings AutoArrangeCells="Never" AutoGenerateFields="False"/>
+                </igDP:XamDataGrid.FieldLayoutSettings>
+                <igDP:XamDataGrid.FieldLayouts>
+                    <igDP:FieldLayout>
+                        <igDP:Field
+                            Name="FieldA" Label="FieldA"
+                            Row="0" RowSpan="1" Column="0" ColumnSpan="1"/>
+                        <igDP:Field
+                            Name="FieldB" Label="FieldB"
+                            Row="1" RowSpan="1" Column="0" ColumnSpan="1"/>
+                        <igDP:FieldGroup
+                            Name="FieldGroup1" Label="FieldGroup1"
+                            Row="0" RowSpan="2" Column="1" ColumnSpan="1">
+                            <igDP:Field
+                                Name="FieldC" Label="FieldC"
+                                Row="0" RowSpan="1" Column="0" ColumnSpan="1" />
+                        </igDP:FieldGroup>
+                    </igDP:FieldLayout>
+                </igDP:XamDataGrid.FieldLayouts>
+            </igDP:XamDataGrid>
+        </StackPanel>
+
+        <StackPanel Margin="10">
+            <TextBlock Text="レイアウト③"/>
+            <igDP:XamDataGrid
+                HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                DataSource="{Binding SampleData}">
+                <igDP:XamDataGrid.FieldLayoutSettings>
+                    <igDP:FieldLayoutSettings AutoArrangeCells="Never" AutoGenerateFields="False"/>
+                </igDP:XamDataGrid.FieldLayoutSettings>
+                <igDP:XamDataGrid.FieldLayouts>
+                    <igDP:FieldLayout>
+                        <igDP:Field
+                            Name="FieldA" Label="FieldA"
+                            Row="0" RowSpan="2" Column="0" ColumnSpan="1"/>
+                        <igDP:Field
+                            Name="FieldB" Label="FieldB"
+                            Row="0" RowSpan="2" Column="1" ColumnSpan="1"/>
+                        <igDP:Field
+                            Name="FieldC" Label="FieldC"
+                            Row="0" RowSpan="1" Column="2" ColumnSpan="1" />
+                        <igDP:Field
+                            Name="FieldD" Label="FieldD"
+                            Row="1" RowSpan="1" Column="2" ColumnSpan="1" />
+                        <igDP:Field
+                            Name="FieldE" Label="FieldE"
+                            Row="0" RowSpan="1" Column="3" ColumnSpan="2" />
+                        <igDP:Field
+                            Name="FieldF" Label="FieldF"
+                            Row="1" RowSpan="1" Column="3" ColumnSpan="1" />
+                        <igDP:Field
+                            Name="FieldG" Label="FieldG"
+                            Row="1" RowSpan="1" Column="4" ColumnSpan="1" />
+                    </igDP:FieldLayout>
+                </igDP:XamDataGrid.FieldLayouts>
+            </igDP:XamDataGrid>
+        </StackPanel>
+    </StackPanel>
+</Window>
